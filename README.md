@@ -1,5 +1,3 @@
-Cieszę się, że Ci się podoba! Zgodnie z umową, oto gotowa wersja po angielsku do wklejenia w plik README:
-
 About the Project
 This project is a complete implementation that includes almost all entities, based on the documentation provided directly to us by the exclusive importer.
 
