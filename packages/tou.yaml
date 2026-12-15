@@ -1,5 +1,5 @@
 # --- POCZĄTEK PLIKU TOU ---
-# Wersja v6.03 - Integracja i grupowanie UI.
+# Wersja v6.04 - osobne progi Load i Sell. Wymaga firmware z nową mapą SOC.
 # Zmiany: Zgrupowano wszystkie encje TOU w kafelku "Konfiguracja" poprzez dodanie entity_category: config.
 # Zmiany: Przywrócono sekcję substitutions wymaganą do kompilacji czasu.
 
@@ -1082,13 +1082,14 @@ number:
           id: hackman_flex3l_time_of_use_6_voltage_raw
           value: !lambda "return x * 100.0;"
 
-  # === ENCJE SoC (ZACHOWANE JAKO NATYWNY MODBUS 1:1) ===
+  # FLEX 3L, mapa Heckman 2026-12-08. Load 901–906 (1%). Zachowano ID i nazwy HA.
   - platform: modbus_controller
     use_write_multiple: true
     modbus_controller_id: ${modbus_controller_id}
     name: "Time of Use 1 SoC"
     id: hackman_flex3l_time_of_use_1_soc
-    address: 266
+    register_type: holding
+    address: 901
     unit_of_measurement: "%"
     value_type: U_WORD
     min_value: 0
@@ -1103,7 +1104,8 @@ number:
     modbus_controller_id: ${modbus_controller_id}
     name: "Time of Use 2 SoC"
     id: hackman_flex3l_time_of_use_2_soc
-    address: 267
+    register_type: holding
+    address: 902
     unit_of_measurement: "%"
     value_type: U_WORD
     min_value: 0
@@ -1118,7 +1120,8 @@ number:
     modbus_controller_id: ${modbus_controller_id}
     name: "Time of Use 3 SoC"
     id: hackman_flex3l_time_of_use_3_soc
-    address: 268
+    register_type: holding
+    address: 903
     unit_of_measurement: "%"
     value_type: U_WORD
     min_value: 0
@@ -1133,7 +1136,8 @@ number:
     modbus_controller_id: ${modbus_controller_id}
     name: "Time of Use 4 SoC"
     id: hackman_flex3l_time_of_use_4_soc
-    address: 269
+    register_type: holding
+    address: 904
     unit_of_measurement: "%"
     value_type: U_WORD
     min_value: 0
@@ -1148,7 +1152,8 @@ number:
     modbus_controller_id: ${modbus_controller_id}
     name: "Time of Use 5 SoC"
     id: hackman_flex3l_time_of_use_5_soc
-    address: 270
+    register_type: holding
+    address: 905
     unit_of_measurement: "%"
     value_type: U_WORD
     min_value: 0
@@ -1163,7 +1168,8 @@ number:
     modbus_controller_id: ${modbus_controller_id}
     name: "Time of Use 6 SoC"
     id: hackman_flex3l_time_of_use_6_soc
-    address: 271
+    register_type: holding
+    address: 906
     unit_of_measurement: "%"
     value_type: U_WORD
     min_value: 0
@@ -1210,6 +1216,142 @@ number:
           value: !lambda "return x;"
       - number.set:
           id: hackman_flex3l_time_of_use_6_soc
+          value: !lambda "return x;"
+
+  # Sell 913–918 (1%). Progi niezależne od przełączników Sell.
+  - platform: modbus_controller
+    use_write_multiple: true
+    modbus_controller_id: ${modbus_controller_id}
+    name: "Time of Use 1 Sell SoC"
+    id: hackman_flex3l_time_of_use_1_sell_soc
+    register_type: holding
+    address: 913
+    unit_of_measurement: "%"
+    value_type: U_WORD
+    min_value: 0
+    max_value: 100
+    step: 1
+    entity_category: config
+    mode: box
+    icon: "mdi:battery"
+
+  - platform: modbus_controller
+    use_write_multiple: true
+    modbus_controller_id: ${modbus_controller_id}
+    name: "Time of Use 2 Sell SoC"
+    id: hackman_flex3l_time_of_use_2_sell_soc
+    register_type: holding
+    address: 914
+    unit_of_measurement: "%"
+    value_type: U_WORD
+    min_value: 0
+    max_value: 100
+    step: 1
+    entity_category: config
+    mode: box
+    icon: "mdi:battery"
+
+  - platform: modbus_controller
+    use_write_multiple: true
+    modbus_controller_id: ${modbus_controller_id}
+    name: "Time of Use 3 Sell SoC"
+    id: hackman_flex3l_time_of_use_3_sell_soc
+    register_type: holding
+    address: 915
+    unit_of_measurement: "%"
+    value_type: U_WORD
+    min_value: 0
+    max_value: 100
+    step: 1
+    entity_category: config
+    mode: box
+    icon: "mdi:battery"
+
+  - platform: modbus_controller
+    use_write_multiple: true
+    modbus_controller_id: ${modbus_controller_id}
+    name: "Time of Use 4 Sell SoC"
+    id: hackman_flex3l_time_of_use_4_sell_soc
+    register_type: holding
+    address: 916
+    unit_of_measurement: "%"
+    value_type: U_WORD
+    min_value: 0
+    max_value: 100
+    step: 1
+    entity_category: config
+    mode: box
+    icon: "mdi:battery"
+
+  - platform: modbus_controller
+    use_write_multiple: true
+    modbus_controller_id: ${modbus_controller_id}
+    name: "Time of Use 5 Sell SoC"
+    id: hackman_flex3l_time_of_use_5_sell_soc
+    register_type: holding
+    address: 917
+    unit_of_measurement: "%"
+    value_type: U_WORD
+    min_value: 0
+    max_value: 100
+    step: 1
+    entity_category: config
+    mode: box
+    icon: "mdi:battery"
+
+  - platform: modbus_controller
+    use_write_multiple: true
+    modbus_controller_id: ${modbus_controller_id}
+    name: "Time of Use 6 Sell SoC"
+    id: hackman_flex3l_time_of_use_6_sell_soc
+    register_type: holding
+    address: 918
+    unit_of_measurement: "%"
+    value_type: U_WORD
+    min_value: 0
+    max_value: 100
+    step: 1
+    entity_category: config
+    mode: box
+    icon: "mdi:battery"
+
+  # === SUWAKI GLOBALNE ===
+  - platform: template
+    mode: box
+    name: "Time of Use All Sell SoC"
+    id: hackman_flex3l_time_of_use_all_sell_soc
+    unit_of_measurement: "%"
+    device_class: battery
+    min_value: 0
+    max_value: 100
+    step: 1
+    update_interval: 1s
+    icon: "mdi:battery-clock"
+    disabled_by_default: true
+    lambda: |-
+      if (id(hackman_flex3l_time_of_use_1_sell_soc).has_state()) {
+        return id(hackman_flex3l_time_of_use_1_sell_soc).state;
+      } else {
+        return {};
+      }
+    set_action:
+      - number.set:
+          id: hackman_flex3l_time_of_use_1_sell_soc
+          value: !lambda "return x;"
+      - number.set:
+          id: hackman_flex3l_time_of_use_2_sell_soc
+          value: !lambda "return x;"
+      - number.set:
+          id: hackman_flex3l_time_of_use_3_sell_soc
+          value: !lambda "return x;"
+      - number.set:
+          id: hackman_flex3l_time_of_use_4_sell_soc
+          value: !lambda "return x;"
+      - number.set:
+          id: hackman_flex3l_time_of_use_5_sell_soc
+          value: !lambda "return x;"
+      - number.set:
+          id: hackman_flex3l_time_of_use_6_sell_soc
           value: !lambda "return x;"
 
   - platform: template
